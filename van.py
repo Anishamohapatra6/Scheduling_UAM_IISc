@@ -364,6 +364,25 @@ def main():
         os.path.join(OUTDIR, f"{FILE_PREFIX}_boxplots.png"),
         metric='completion', ylabel='Operational time [s]')
 
+    # --- COMPUTATION TIME ---------------------------------------------------
+    KAPPA_DEFINITION = "\u03ba = von Mises concentration  (0 = isotropic)"
+
+    mc.write_computation_time(results, labels, OUTDIR, FILE_PREFIX,
+                              param_name='kappa', param_values=KAPPA_VALUES)
+
+    mc.plot_computation_time_boxplot(
+        results, labels,
+        "Computation time per replication vs directional concentration",
+        os.path.join(OUTDIR, f"{FILE_PREFIX}_computation_time_boxplots.png"),
+        param_definition=KAPPA_DEFINITION)
+
+    mc.plot_computation_time_average(
+        results, labels, KAPPA_VALUES,
+        "von Mises concentration  \u03ba   (0 = isotropic)",
+        "Mean computation time vs directional concentration",
+        os.path.join(OUTDIR, f"{FILE_PREFIX}_computation_time_average.png"),
+        param_definition=KAPPA_DEFINITION)
+
     print(f"\nDone. All outputs written to:\n{OUTDIR}")
 
 
