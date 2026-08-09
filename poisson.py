@@ -58,12 +58,12 @@ folder's name (shown below for a folder called "Poisson"):
                                paired common-random-numbers comparison
   Poisson_operational_histogram.png   histogram of operational time C = t0 - ETA
                                       (all 5 T values overlaid on one plot)
-  Poisson_load_T75_rho0_75.png        } FIVE separate histogram files, one
-  Poisson_load_T90_rho0_62.png        } per load point (one aircraft
-  Poisson_load_T120_rho0_47.png       } population's operational-time
-  Poisson_load_T150_rho0_37.png       } distribution per file), all drawn
-  Poisson_load_T180_rho0_31.png       } on identical, directly comparable
-                                      } x/y axes
+  Poisson_load_T60_rho0_93.png        } SIX separate histogram files, one
+  Poisson_load_T75_rho0_75.png        } per load point (one aircraft
+  Poisson_load_T90_rho0_62.png        } population's operational-time
+  Poisson_load_T120_rho0_47.png       } distribution per file), all drawn
+  Poisson_load_T150_rho0_37.png       } on identical, directly comparable
+  Poisson_load_T180_rho0_31.png       } x/y axes
   Poisson_operational_kde.png         KDE of operational time C = t0 - ETA
   Poisson_operational_gamma_fit.png   Gamma-distribution fit (method of
                                       moments) of operational time
@@ -125,7 +125,7 @@ UAVTMSConfig.WIND_DIRECTION_DEG = 90.0 #            the geometric baseline
 # inter-arrival time T directly.  Lambda = 1/T (Poisson rate), and the
 # implied load is rho = lambda/mu = (1/T)/(1/sep_spread) = sep_spread/T.
 # T < sep_spread => rho > 1 (unstable); all T below are > sep_spread (~56 s).
-T_VALUES     = [75, 90, 120, 150, 180]    # mean seconds between arrivals
+T_VALUES     = [60, 75, 90, 120, 150, 180]    # mean seconds between arrivals
 
 # --- Monte-Carlo controls --------------------------------------------------
 N_REPLICATIONS  = 300      # i.i.d. sample paths per configuration.
