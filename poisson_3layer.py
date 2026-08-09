@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """
 ============================================================================
-MONTE-CARLO ABLATION 3 — THREE-LAYER VERTIPORT  (Poisson, T = 60 s)
+MONTE-CARLO ABLATION 3 — THREE-LAYER VERTIPORT  (Poisson, T = 75 s)
 ============================================================================
 BASE SCENARIO:  NO WIND, ALL EQUAL PRIORITY (alpha = 1)
 STRUCTURE:      S3 → S2 → S1 → Pad  (3 holding rings + pad)
-ARRIVAL:        Poisson, T = 60 s (fixed)
+ARRIVAL:        Poisson, T = 75 s (fixed)
 DIRECTIONS:     uniform over the 16 S3 outer slots (isotropic)
 
 RESEARCH QUESTION:
@@ -47,8 +47,8 @@ UAVTMSConfig.WIND_DIRECTION_DEG = 90.0
 # --- ENABLE 3-LAYER MODE --------------------------------------------------
 UAVTMSConfig.NUM_RINGS = 3    # activates S3→S2→S1→Pad chain
 
-# --- fixed arrival rate: T = 60 s -----------------------------------------
-T_FIXED = 60.0
+# --- fixed arrival rate: T = 75 s -----------------------------------------
+T_FIXED = 75.0
 LAM_FIXED = 1.0 / T_FIXED
 
 N_REPLICATIONS  = 300
@@ -61,7 +61,7 @@ OUTDIR      = _THIS_DIR
 FILE_PREFIX = "3layer"   # all output files named  3layer_*.csv / 3layer_*.png
 
 STUDY_TITLE = ("Ablation Study 3 - Three-layer vertiport  "
-               "(T=60s, no wind, equal priority)")
+               "(T=75s, no wind, equal priority)")
 
 
 def main():
@@ -111,13 +111,16 @@ def main():
     XL = "operational time  C = t0 - ETA  [s]"
     PD = "3-layer vertiport (S3\u2192S2\u2192S1\u2192Pad)"
 
+    # Compute max operational time across all configurations
+    max_op = max(max(r['completion'] for r in results[lb]['per_ac']) for lb in labels)
+    xmax = max(600.0, max_op)
+
     mc.plot_histogram(
         results, labels, 'completion',
         "Histogram of operational time (3-layer vertiport)",
         XL,
         os.path.join(OUTDIR, f"{FILE_PREFIX}_operational_histogram.png"),
-        param_definition=PD, xmax=600.0)
-
+        param_definition=PD, xmax=xmax)
     mc.plot_kde(
         results, labels, 'completion',
         "KDE of operational time (3-layer vertiport)",
